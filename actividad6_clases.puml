@@ -1,0 +1,30 @@
+@startuml
+class Contacto {
+  identificador: int
+  nombre: str
+  telefono: str
+  correo: str
+}
+class GestorContactos {
+  ruta: Path
+  +leer()
+  +crear(nombre, telefono, correo)
+  +actualizar(id, nombre, telefono, correo)
+  +eliminar(id)
+  -_guardar(contactos)
+  -_validar(nombre, telefono, correo)
+}
+class AplicacionContactos {
+  root: Tk
+  gestor: GestorContactos
+  seleccionado: int
+  +crear()
+  +leer_contactos()
+  +actualizar()
+  +eliminar()
+  +seleccionar(evento)
+  +limpiar()
+}
+AplicacionContactos --> GestorContactos
+GestorContactos "1" o-- "*" Contacto
+@enduml

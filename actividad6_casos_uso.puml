@@ -1,0 +1,20 @@
+@startuml
+left to right direction
+actor Usuario
+rectangle "Gestión de contactos en archivo de texto" {
+  (Create: registrar contacto)
+  (Read: consultar contactos)
+  (Update: modificar contacto)
+  (Delete: eliminar contacto)
+  (Validar datos)
+  (Seleccionar contacto)
+}
+Usuario --> (Create: registrar contacto)
+Usuario --> (Read: consultar contactos)
+Usuario --> (Update: modificar contacto)
+Usuario --> (Delete: eliminar contacto)
+(Create: registrar contacto) ..> (Validar datos) : <<include>>
+(Update: modificar contacto) ..> (Validar datos) : <<include>>
+(Update: modificar contacto) ..> (Seleccionar contacto) : <<include>>
+(Delete: eliminar contacto) ..> (Seleccionar contacto) : <<include>>
+@enduml
